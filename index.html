@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0e2a">
+<title>Infinity Games — free browser games</title>
+<meta name="description" content="Free games that run in your browser. No install, no sign-up.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d9f23a'/%3E%3Cpath d='M9 10l14 6-14 6z' fill='%2317210a'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; background: #0a0e2a linear-gradient(#0a0e2a, #1c2560 55%, #173c46) fixed; color: #eef3ff; font: 16px/1.4 ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif; padding: clamp(20px, 5vw, 56px) 16px 32px; }
+  main { max-width: 980px; margin: 0 auto; }
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px; margin-bottom: 24px; }
+  h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1; font-weight: 900; }
+  h1 span { color: #d9f23a; }
+  header p { color: #a9b6e0; }
+  button.lang { font: inherit; color: #a9b6e0; background: none; border: 1px solid rgba(160, 200, 255, .22); border-radius: 12px; min-height: 44px; padding: 0 14px; cursor: pointer; }
+  ul { list-style: none; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  li.big { grid-column: 1 / -1; }
+  a { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; background: rgba(14, 21, 58, .9); border: 1px solid rgba(160, 200, 255, .22); border-radius: 22px; overflow: hidden; transition: transform .15s ease-out, border-color .15s ease-out; }
+  a:hover { transform: translateY(-4px); border-color: #ffd166; }
+  a:active { transform: scale(.98); }
+  a:focus-visible, button:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
+  img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #111a48; }
+  li.big img { aspect-ratio: 21 / 9; }
+  .text { display: flex; align-items: center; gap: 12px; padding: 14px 16px; }
+  .text div { flex: 1; min-width: 0; }
+  h2 { font-size: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  h2 em { font-style: normal; font-size: 11px; letter-spacing: .06em; color: #17210a; background: #ffd166; border-radius: 999px; padding: 2px 8px; }
+  .text p { color: #a9b6e0; font-size: 14px; }
+  .go { flex: none; background: #d9f23a; color: #17210a; font-weight: 900; border-radius: 14px; padding: 12px 18px; box-shadow: 0 4px 0 #7f9416; }
+  footer { margin-top: 28px; color: #7c89b8; font-size: 13px; text-align: center; }
+  footer a { display: inline; background: none; border: 0; border-radius: 0; text-decoration: underline; }
+  footer a:hover { transform: none; }
+  @media (max-width: 560px) { li.big img { aspect-ratio: 16 / 9; } }
+  @media (prefers-reduced-motion: reduce) { a { transition: none; } a:hover, a:active { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Infinity <span>Games</span></h1>
+      <p data-t="tagline"></p>
+    </div>
+    <button class="lang" type="button"></button>
+  </header>
+  <ul>
+    <li class="big"><a href="glass-gremlins/"><img src="thumbs/gremlins.jpg" alt="" width="1200" height="514"><div class="text"><div><h2>Glass Gremlins <em data-t="fresh"></em></h2><p data-t="gremlins"></p></div><span class="go" data-t="play"></span></div></a></li>
+    <li><a href="court/" data-sport="pickleball"><img src="thumbs/pickleball.jpg" alt="" width="720" height="405"><div class="text"><div><h2>Pickleball 3D</h2><p data-t="pickleball"></p></div><span class="go" data-t="play"></span></div></a></li>
+    <li><a href="court/" data-sport="badminton"><img src="thumbs/badminton.jpg" alt="" width="720" height="405"><div class="text"><div><h2 data-t="badmintonName"></h2><p data-t="badminton"></p></div><span class="go" data-t="play"></span></div></a></li>
+    <li><a href="planet/"><img src="thumbs/planet.jpg" alt="" width="720" height="405"><div class="text"><div><h2><span data-t="planetName"></span> <em data-t="demo"></em></h2><p data-t="planet"></p></div><span class="go" data-t="play"></span></div></a></li>
+  </ul>
+  <footer><span data-t="note"></span> · <a href="THIRD-PARTY-NOTICES.txt">Licenses</a></footer>
+</main>
+<script>
+  const STRINGS = {
+    en: { tagline: 'Free games in your browser. No install, no sign-up.', play: 'Play', fresh: 'NEW', demo: 'DEMO',
+      gremlins: 'Smash the gremlins’ greenhouse with a shuttlecock. One finger.',
+      pickleball: 'Singles against a bot, official rules, with lessons.',
+      badmintonName: 'Badminton 3D', badminton: 'Singles against a bot, official scoring, with lessons.',
+      planetName: 'Tiny Planet', planet: 'Surf a little planet and reach three light pillars fastest. Needs a keyboard.',
+      note: 'Your progress is saved in this browser only.' },
+    vi: { tagline: 'Game chơi ngay trên trình duyệt. Không cài đặt, không đăng ký.', play: 'Chơi', fresh: 'MỚI', demo: 'BẢN THỬ',
+      gremlins: 'Dùng quả cầu lông đập tan nhà kính của bọn yêu tinh. Chỉ một ngón tay.',
+      pickleball: 'Đấu đơn với máy, đúng luật, có bài hướng dẫn.',
+      badmintonName: 'Cầu lông 3D', badminton: 'Đấu đơn với máy, đúng luật tính điểm, có bài hướng dẫn.',
+      planetName: 'Hành tinh nhỏ', planet: 'Lướt trên hành tinh nhỏ, chạm ba cột sáng nhanh nhất. Cần bàn phím.',
+      note: 'Tiến trình chỉ lưu trên trình duyệt này.' },
+  };
+  const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
+  let lang = read('infinity-games').lang || (navigator.language.startsWith('vi') ? 'vi' : 'en');
+  function render() {
+    document.documentElement.lang = lang;
+    for (const el of document.querySelectorAll('[data-t]')) el.textContent = STRINGS[lang][el.dataset.t];
+    document.querySelector('.lang').textContent = lang === 'vi' ? 'English' : 'Tiếng Việt';
+  }
+  document.querySelector('.lang').addEventListener('click', () => {
+    lang = lang === 'vi' ? 'en' : 'vi';
+    try { localStorage.setItem('infinity-games', JSON.stringify({ lang })); } catch {}
+    render();
+  });
+  // Pickleball và cầu lông chung một game: chọn sẵn môn rồi mới mở.
+  for (const link of document.querySelectorAll('[data-sport]')) {
+    link.addEventListener('click', () => {
+      try { localStorage.setItem('iw-settings', JSON.stringify({ ...read('iw-settings'), game: link.dataset.sport })); } catch {}
+    });
+  }
+  render();
+</script>
+</body>
+</html>
