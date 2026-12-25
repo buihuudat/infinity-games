@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a0e2a">
 <title>Infinity Games — free browser games</title>
-<meta name="description" content="Free games that run in your browser. No install, no sign-up.">
+<meta name="description" content="Free browser games. LUMENWILD requires an account for online progress.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23d9f23a'/%3E%3Cpath d='M9 10l14 6-14 6z' fill='%2317210a'/%3E%3C/svg%3E">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -47,7 +47,8 @@
     <button class="lang" type="button"></button>
   </header>
   <ul>
-    <li class="big"><a href="bloom-planet/"><img src="thumbs/bloom.jpg" alt="" width="720" height="405"><div class="text"><div><h2>Bloom Planet <em data-t="fresh"></em></h2><p data-t="bloom"></p></div><span class="go" data-t="play"></span></div></a></li>
+    <li class="big"><a href="lumenwild/"><img src="thumbs/lumenwild.jpg" alt="LUMENWILD — Dawnreach Village" width="960" height="405"><div class="text"><div><h2>LUMENWILD <em data-t="beta"></em></h2><p data-t="lumenwild"></p></div><span class="go" data-t="play"></span></div></a></li>
+    <li><a href="bloom-planet/"><img src="thumbs/bloom.jpg" alt="" width="720" height="405"><div class="text"><div><h2>Bloom Planet <em data-t="fresh"></em></h2><p data-t="bloom"></p></div><span class="go" data-t="play"></span></div></a></li>
     <li><a href="firefly-loop/"><img src="thumbs/firefly.jpg" alt="" width="720" height="405"><div class="text"><div><h2>Firefly Loop</h2><p data-t="firefly"></p></div><span class="go" data-t="play"></span></div></a></li>
     <li><a href="glass-gremlins/"><img src="thumbs/gremlins.jpg" alt="" width="1200" height="514"><div class="text"><div><h2>Glass Gremlins</h2><p data-t="gremlins"></p></div><span class="go" data-t="play"></span></div></a></li>
     <li><a href="court/" data-sport="pickleball"><img src="thumbs/pickleball.jpg" alt="" width="720" height="405"><div class="text"><div><h2>Pickleball 3D</h2><p data-t="pickleball"></p></div><span class="go" data-t="play"></span></div></a></li>
@@ -58,22 +59,24 @@
 </main>
 <script>
   const STRINGS = {
-    en: { tagline: 'Free games in your browser. No install, no sign-up.', play: 'Play', fresh: 'NEW', demo: 'DEMO',
+    en: { tagline: 'Free games in your browser. No install.', play: 'Play', fresh: 'NEW', demo: 'DEMO',
+      beta: 'BETA', lumenwild: 'Explore an open world, level up and meet friends. Free to play; ChatGPT sign-in required.',
       bloom: 'Bring a sleeping 3D planet back to life with your bot friends.',
       firefly: 'Draw loops around fireflies, dodge the wasps. One finger.',
       gremlins: 'Smash the gremlins’ greenhouse with a shuttlecock. One finger.',
       pickleball: 'Singles against a bot, official rules, with lessons.',
       badmintonName: 'Badminton 3D', badminton: 'Singles against a bot, official scoring, with lessons.',
       planetName: 'Tiny Planet', planet: 'Surf a little planet and reach three light pillars fastest. Needs a keyboard.',
-      note: 'Your progress is saved in this browser only.' },
-    vi: { tagline: 'Game chơi ngay trên trình duyệt. Không cài đặt, không đăng ký.', play: 'Chơi', fresh: 'MỚI', demo: 'BẢN THỬ',
+      note: 'Most games save progress locally. LUMENWILD saves your progress online.' },
+    vi: { tagline: 'Game chơi ngay trên trình duyệt. Không cài đặt.', play: 'Chơi', fresh: 'MỚI', demo: 'BẢN THỬ',
+      beta: 'BETA', lumenwild: 'Khám phá thế giới mở, lên cấp và kết bạn. Chơi miễn phí; cần đăng nhập ChatGPT.',
       bloom: 'Cùng bạn máy thắp sáng một hành tinh 3D đang ngủ.',
       firefly: 'Vẽ vòng bắt đom đóm, né ong. Chỉ một ngón tay.',
       gremlins: 'Dùng quả cầu lông đập tan nhà kính của bọn yêu tinh. Chỉ một ngón tay.',
       pickleball: 'Đấu đơn với máy, đúng luật, có bài hướng dẫn.',
       badmintonName: 'Cầu lông 3D', badminton: 'Đấu đơn với máy, đúng luật tính điểm, có bài hướng dẫn.',
       planetName: 'Hành tinh nhỏ', planet: 'Lướt trên hành tinh nhỏ, chạm ba cột sáng nhanh nhất. Cần bàn phím.',
-      note: 'Tiến trình chỉ lưu trên trình duyệt này.' },
+      note: 'Các game khác lưu tiến trình trên trình duyệt. LUMENWILD lưu trên máy chủ.' },
   };
   const read = (key) => { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch { return {}; } };
   let lang = read('infinity-games').lang || (navigator.language.startsWith('vi') ? 'vi' : 'en');
